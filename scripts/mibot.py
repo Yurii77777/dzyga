@@ -5,6 +5,7 @@
   drive X Y S      джойстик 02 02 00: X газ, Y поворот (0..255, 128 = центр), S секунд, кадр кожні 0,1 с
   motor ID SP ANG  крутнути мотор ID (1/2) на ANG градусів; знак SP = напрям, менше |SP| = швидше
   wait S           слухати S секунд
+  raw B1:B2:B3:..  будь-який кадр у hex, наприклад raw 01:01:00 (connect); 05 і 06 так само заборонені
 Кадри 55 05 і 55 06 заблоковано: самостійний старт моторів і затирання калібрування.
 """
 import asyncio
@@ -56,6 +57,12 @@ def parse(args):
                 raise ValueError("drive: X/Y 0..255, S до 3 с")
             for _ in range(max(1, int(sec * 10))):
                 out.append((f"{a} {x} {y}", frame(2, 2, 0, [x, 0, y, 0]), 0.1))
+        elif a == "raw":
+            hexes = next(it).split(":")
+            vals = [int(h, 16) for h in hexes]
+            if len(vals) < 3 or len(vals) > 17:
+                raise ValueError("raw: B1:B2:B3[:дані] у hex")
+            out.append((f"raw {':'.join(hexes)}", frame(vals[0], vals[1], vals[2], vals[3:]), 0.3))
         elif a == "wait":
             out.append((a, None, float(next(it))))
         else:
