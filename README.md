@@ -120,3 +120,20 @@ CAM=1 MIC=0 ./scripts/eyes.sh quest.mp4 /tmp/eye.jpg
 - Протокол: https://github.com/GitMarkLab/mibot-control
 - Мануал Xiaomi: https://i01.appmifile.com/webfile/globalimg/Global_UG/Mi_Ecosystem/Mi_Robot_Builder/en_V1.pdf
 - FAQ про зарядку: https://www.mi.com/global/support/faq/details/KA-04801/
+
+## Живі очі й рефлекси (`scripts/reflex.py`)
+
+Камера на тілі → YOLO на маці на кожен кадр (~40 к/с на M-чипі) → короткі імпульси мотору через `mibotd.py`.
+Claude не дивиться кожен кадр: ставить мету і читає сводку.
+
+```sh
+uv run --no-project --with ultralytics --with opencv-python python scripts/reflex.py --list   # номери камер
+uv run --no-project --with ultralytics --with opencv-python python scripts/reflex.py --cam 1 --record run.mp4
+echo "goal follow person" | nc 127.0.0.1 8766    # повернутися і під'їхати
+echo "goal roar cat"      | nc 127.0.0.1 8766    # під'їхати і загарчати
+echo state                | nc 127.0.0.1 8766    # що бачу, мета, fps
+echo "goal stop"          | nc 127.0.0.1 8766
+```
+
+`--source video.mp4 --dry` ганяє той самий цикл на записі без робота. Класи: COCO (person, cat, dog, chair…).
+Пороги кермування в шапці файлу (`CENTER_TOL`, `NEAR`, `FWD`, `TURN_L/R`) ще не калібровані на живому тілі.
