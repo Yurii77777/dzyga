@@ -22,4 +22,4 @@ exec ffmpeg -hide_banner -loglevel error -y \
   -f avfoundation -framerate 30 -video_size 1920x1080 -i "$CAM:$MIC" \
   -map 0:v -map 0:a -c:v h264_videotoolbox -b:v 10M -c:a aac -b:a 160k \
   -movflags +frag_keyframe+empty_moov "$OUT" \
-  -map 0:v -vf fps=2 -q:v 3 -update 1 "$EYE"
+  -map 0:v -vf fps=2,format=yuvj420p -q:v 3 -update 1 "$EYE"
