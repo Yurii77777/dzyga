@@ -7,10 +7,13 @@ Claude керує роботом Xiaomi Mitu Builder (Mi Robot Builder) по Blu
 
 ## Серіал «ТІЛО» на YouTube
 
-| Серія 1 | Серія 2 | Серія 3 |
-|---|---|---|
-| [![Серія 1](https://i.ytimg.com/vi/EOGbUKbycxk/hqdefault.jpg)](https://youtu.be/EOGbUKbycxk) | [![Серія 2](https://i.ytimg.com/vi/CxI1-jpn4w8/hqdefault.jpg)](https://youtu.be/CxI1-jpn4w8) | [![Серія 3](https://i.ytimg.com/vi/INbvcTHRHTg/hqdefault.jpg)](https://youtu.be/INbvcTHRHTg) |
-| [ШІ дали ноги. Перша реакція: паніка](https://youtu.be/EOGbUKbycxk) | [ШІ стала на колеса. Паркет чи поїде?](https://youtu.be/CxI1-jpn4w8) | [ШІ прозріла і одразу вʼїхала в коробку](https://youtu.be/INbvcTHRHTg) |
+| Серія 1 | Серія 2 |
+|---|---|
+| [![Серія 1](https://i.ytimg.com/vi/EOGbUKbycxk/hqdefault.jpg)](https://youtu.be/EOGbUKbycxk) | [![Серія 2](https://i.ytimg.com/vi/CxI1-jpn4w8/hqdefault.jpg)](https://youtu.be/CxI1-jpn4w8) |
+| [ШІ дали ноги. Перша реакція: паніка](https://youtu.be/EOGbUKbycxk) | [ШІ стала на колеса. Паркет чи поїде?](https://youtu.be/CxI1-jpn4w8) |
+| **Серія 3** | **Серія 4** |
+| [![Серія 3](https://i.ytimg.com/vi/INbvcTHRHTg/hqdefault.jpg)](https://youtu.be/INbvcTHRHTg) | [![Серія 4](https://i.ytimg.com/vi/wWw0-GT9YmE/hqdefault.jpg)](https://youtu.be/wWw0-GT9YmE) |
+| [ШІ прозріла і одразу вʼїхала в коробку](https://youtu.be/INbvcTHRHTg) | [ШІ спроєктувала собі тіло і розбила його](https://youtu.be/wWw0-GT9YmE) |
 
 Тексти на DOU: [частина 1](https://dou.ua/forums/topic/64239/) · [частина 2](https://dou.ua/forums/topic/64292) · [частина 3](https://dou.ua/forums/topic/64309/)
 
