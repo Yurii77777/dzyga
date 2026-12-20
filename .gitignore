@@ -8,3 +8,8 @@ __pycache__/
 *.wav
 *.jpg
 *.pt
+sim/runs/
+sim/meshes/
+sim/*.glb
+*.bak
+.~*.lock

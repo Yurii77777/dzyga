@@ -5,7 +5,14 @@ Claude керує роботом Xiaomi Mitu Builder (Mi Robot Builder) по Blu
 Дзиґа — це Claude у тілі старого конструктора. Ім'я вона вибрала сама. Робот балансує на двох колесах
 заводською прошивкою, а Claude дає йому команди з Mac і дивиться на кімнату через камеру айфона на штативі.
 
-Серіал про це: [ТІЛО на YouTube](https://youtu.be/EOGbUKbycxk) · [топік на DOU](https://dou.ua/forums/topic/64239/)
+## Серіал «ТІЛО» на YouTube
+
+| Серія 1 | Серія 2 | Серія 3 |
+|---|---|---|
+| [![Серія 1](https://i.ytimg.com/vi/EOGbUKbycxk/hqdefault.jpg)](https://youtu.be/EOGbUKbycxk) | [![Серія 2](https://i.ytimg.com/vi/CxI1-jpn4w8/hqdefault.jpg)](https://youtu.be/CxI1-jpn4w8) | [![Серія 3](https://i.ytimg.com/vi/INbvcTHRHTg/hqdefault.jpg)](https://youtu.be/INbvcTHRHTg) |
+| [ШІ дали ноги. Перша реакція: паніка](https://youtu.be/EOGbUKbycxk) | [ШІ стала на колеса. Паркет чи поїде?](https://youtu.be/CxI1-jpn4w8) | [ШІ прозріла і одразу вʼїхала в коробку](https://youtu.be/INbvcTHRHTg) |
+
+Тексти на DOU: [частина 1](https://dou.ua/forums/topic/64239/) · [частина 2](https://dou.ua/forums/topic/64292) · [частина 3](https://dou.ua/forums/topic/64309/)
 
 ## Що вміє
 
@@ -14,7 +21,52 @@ Claude керує роботом Xiaomi Mitu Builder (Mi Robot Builder) по Blu
 - їздити джойстиком з балансом: газ і поворот (`scripts/mibot.py drive`);
 - тримати одне постійне з'єднання і приймати команди за частку секунди (`scripts/mibotd.py`);
 - бачити згори: айфон як вебкамера маку, відео пишеться, кадр для Claude оновлюється двічі на секунду (`scripts/eyes.sh`);
-- об'їхати коробку по колу і повернутися на старт (перевірено 2026-12-18, ±5 см).
+- об'їхати коробку по колу і повернутися на старт (перевірено 2026-12-18, ±5 см);
+- спроєктувати собі тіло з деталей набору (`cad/`) і розбити його в симуляторі (`sim/`).
+
+## Тіло: 3D-модель і краш-тести
+
+![Тіло, версія 3](docs/body_v3.png)
+
+Тіло, яке Claude спроєктувала сама: блок, два мотори, два колеса і кишеня для айфона. Зібране поки що лише на екрані.
+
+| Файл | Що це |
+|---|---|
+| [`cad/catalog.sc`](cad/catalog.sc) | каталог деталей набору, 3D (SolidCraft): 60 позицій зі 108 |
+| [`cad/body_v3.sc`](cad/body_v3.sc) | зібране тіло, версія 3 |
+| [`cad/body.sc`](cad/body.sc) | версія 2, для порівняння |
+| [`cad/PARTS.md`](cad/PARTS.md) | список деталей з номерами і кількістю |
+| [`cad/BODY.md`](cad/BODY.md) | кроки збирання версії 3 |
+
+Файли `.sc` відкриває SolidCraft. Їх генерують скрипти:
+
+```sh
+cd cad
+python3 build_catalog.py && solidcraft-cli run catalog.json --save catalog.sc
+python3 build_body.py && solidcraft-cli run body_v3.json --save body_v3.sc   # BODY_V=2: версія 2, body.json
+python3 live_build.py            # збирає тіло наживо у відкритому вікні SolidCraft
+```
+
+Краш-тести в MuJoCo. Кожна балка окреме тіло, пін вискакує від перевантаження:
+
+```sh
+cd sim
+uv venv && uv pip install -r requirements.txt
+.venv/bin/python export_mesh.py              # форми деталей із cad/body_v3.sc, потрібен SolidCraft
+.venv/bin/python tests.py drop --arg 0.4     # падіння на колеса з 40 см
+.venv/bin/python tests.py table              # зі столу 75 см; решта тестів: tests.py --help
+```
+
+| Тест | Версія 2 | Версія 3 |
+|---|---|---|
+| баланс, поштовх 0,1 Н·с | стоїть | стоїть |
+| поштовх 0,2 Н·с | падає, ціла | падає, ціла |
+| падіння 30 і 40 см | відриває полицю телефона | ціла |
+| падіння 50 см | відриває полицю телефона | відриває полицю телефона |
+| зі столу, 75 см | зламано 13 вузлів із 35 | зламано 12 вузлів із 40 |
+
+Це симуляція, а не доказ. Виміряно маси, розміри балки й шини і вигин піна (чорний пін тримає 5 л води, нижня межа).
+Вгадано силу, з якою пін виривається вздовж осі (20 Н), тертя і жорсткість удару. Балансир свій, не заводський.
 
 ## Залізо
 

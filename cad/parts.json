@@ -1,0 +1,1051 @@
+{
+ "source": "буклет, с. 141-142",
+ "dims_mm": {
+  "M": 8.0,
+  "W": 7.4,
+  "T": 7.8,
+  "THIN": 3.9,
+  "HOLE": 4.9,
+  "CB": 6.2,
+  "CBD": 0.9,
+  "AX": 4.8,
+  "ARM": 1.8,
+  "AXH": 4.9,
+  "ARMH": 1.9,
+  "PIN": 4.8,
+  "BORE": 3.2,
+  "STUD": 4.8,
+  "STUDH": 1.8,
+  "PLATE": 3.2,
+  "BRICK": 9.6,
+  "WALL": 1.5,
+  "GAP": 0.2,
+  "BRICKHOLE": 5.8
+ },
+ "block_mm": {
+  "L": 86.4,
+  "W": 70.4,
+  "H": 38.6,
+  "SEAM": 24.9,
+  "R": 9.0,
+  "TOPROW": 3.5,
+  "ENDROWS": 80.0,
+  "DEPTH": 8.0,
+  "MASS_G": 189
+ },
+ "motor_mm": {
+  "DISC": 23.6,
+  "HUB": 23.0,
+  "HEAD": 10.5,
+  "NECK": 15.2,
+  "COVER": 21.0,
+  "EARS": 23.8,
+  "BOX": {
+   "x0": 58.0,
+   "x1": 97.0,
+   "y0": -3.0,
+   "y1": 27.7,
+   "t": 34.5,
+   "R": 4.0
+  },
+  "EAR1": [
+   48.0,
+   -8.0
+  ],
+  "EAR2": [
+   16.0,
+   24.0
+  ],
+  "REAR_Y": 8.0,
+  "DEPTH": 8.0,
+  "COM_X": 57.0,
+  "MASS_G": 80
+ },
+ "wheel_mm": {
+  "TYRE": 68.8,
+  "TW": 36.0,
+  "RIM": 56.0,
+  "OPEN": 47.0,
+  "RW": 34.0,
+  "HOLES_R": 8.0,
+  "HOLES_N": 6,
+  "IN_A": 8.0,
+  "IN_B": 12.0,
+  "MASS_G": 40
+ },
+ "dims_status": "балку 110501 звірено 2026-12-20; блок знято з фото, ±0,5 мм; мотор з фото, ±1,5 мм",
+ "parts": [
+  {
+   "number": "110002",
+   "shape": "1100",
+   "name": "балка 2",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110109",
+   "shape": "1101",
+   "name": "балка 2, вісь + пін",
+   "color": "сірий",
+   "qty": 9,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110401",
+   "shape": "1104",
+   "name": "балка 3",
+   "color": "білий",
+   "qty": 7,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110418",
+   "shape": "1104",
+   "name": "балка 3",
+   "color": "червоний",
+   "qty": 8,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110402",
+   "shape": "1104",
+   "name": "балка 3",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110409",
+   "shape": "1104",
+   "name": "балка 3",
+   "color": "сірий",
+   "qty": 11,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110501",
+   "shape": "1105",
+   "name": "балка 5",
+   "color": "білий",
+   "qty": 12,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110518",
+   "shape": "1105",
+   "name": "балка 5",
+   "color": "червоний",
+   "qty": 1,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110509",
+   "shape": "1105",
+   "name": "балка 5",
+   "color": "сірий",
+   "qty": 16,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110601",
+   "shape": "1106",
+   "name": "балка 7",
+   "color": "білий",
+   "qty": 3,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110609",
+   "shape": "1106",
+   "name": "балка 7",
+   "color": "сірий",
+   "qty": 12,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110602",
+   "shape": "1106",
+   "name": "балка 7",
+   "color": "чорний",
+   "qty": 1,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110701",
+   "shape": "1107",
+   "name": "балка 9",
+   "color": "білий",
+   "qty": 3,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110709",
+   "shape": "1107",
+   "name": "балка 9",
+   "color": "сірий",
+   "qty": 1,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110801",
+   "shape": "1108",
+   "name": "балка 11",
+   "color": "білий",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110802",
+   "shape": "1108",
+   "name": "балка 11",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110818",
+   "shape": "1108",
+   "name": "балка 11",
+   "color": "червоний",
+   "qty": 7,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "111009",
+   "shape": "1110",
+   "name": "балка 15",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "111201",
+   "shape": "1112",
+   "name": "кутова балка 4×2",
+   "color": "білий",
+   "qty": 6,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "111209",
+   "shape": "1112",
+   "name": "кутова балка 4×2",
+   "color": "сірий",
+   "qty": 14,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "111218",
+   "shape": "1112",
+   "name": "кутова балка 4×2",
+   "color": "червоний",
+   "qty": 6,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "111109",
+   "shape": "1111",
+   "name": "кутова балка 5×3",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110301",
+   "shape": "1103",
+   "name": "гнута балка 4×4",
+   "color": "білий",
+   "qty": 2,
+   "modelled": true,
+   "need": "кут згину (взято 53,13°)"
+  },
+  {
+   "number": "020202",
+   "shape": "0202",
+   "name": "тонка балка 2, осі",
+   "color": "чорний",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "020309",
+   "shape": "0203",
+   "name": "тонка балка 3",
+   "color": "сірий",
+   "qty": 5,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "020118",
+   "shape": "0201",
+   "name": "тонкий кутник 3×3",
+   "color": "червоний",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "020101",
+   "shape": "0201",
+   "name": "тонкий кутник 3×3",
+   "color": "білий",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "020002",
+   "shape": "0200",
+   "name": "тонкий трійник 5×3",
+   "color": "чорний",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "110209",
+   "shape": "1102",
+   "name": "рамка 5×7",
+   "color": "сірий",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "011218",
+   "shape": "0112",
+   "name": "вісь 2",
+   "color": "червоний",
+   "qty": 12,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "011309",
+   "shape": "0113",
+   "name": "вісь 3",
+   "color": "сірий",
+   "qty": 12,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "011402",
+   "shape": "0114",
+   "name": "вісь 4",
+   "color": "чорний",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010502",
+   "shape": "0105",
+   "name": "вісь 4 з упором",
+   "color": "чорний",
+   "qty": 6,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "011509",
+   "shape": "0115",
+   "name": "вісь 5",
+   "color": "сірий",
+   "qty": 5,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010609",
+   "shape": "0106",
+   "name": "вісь 5 з упором",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "011602",
+   "shape": "0116",
+   "name": "вісь 6",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010309",
+   "shape": "0103",
+   "name": "вісь 7",
+   "color": "сірий",
+   "qty": 5,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "011909",
+   "shape": "0119",
+   "name": "вісь 9",
+   "color": "сірий",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010002",
+   "shape": "0100",
+   "name": "пін 2",
+   "color": "чорний",
+   "qty": 205,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010110",
+   "shape": "0101",
+   "name": "пін 3",
+   "color": "синій",
+   "qty": 116,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010710",
+   "shape": "0107",
+   "name": "вісь-пін 2",
+   "color": "синій",
+   "qty": 60,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010202",
+   "shape": "0102",
+   "name": "вісь-пін 3",
+   "color": "чорний",
+   "qty": 10,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "010909",
+   "shape": "0109",
+   "name": "піввтулка",
+   "color": "сірий",
+   "qty": 12,
+   "modelled": true,
+   "need": "зовнішній діаметр і товщина"
+  },
+  {
+   "number": "010802",
+   "shape": "0108",
+   "name": "втулка",
+   "color": "чорний",
+   "qty": 10,
+   "modelled": true,
+   "need": "форма фланців"
+  },
+  {
+   "number": "060609",
+   "shape": "0606",
+   "name": "зʼєднувач осей 2",
+   "color": "сірий",
+   "qty": 12,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "060109",
+   "shape": "0601",
+   "name": "зʼєднувач пінів 2",
+   "color": "сірий",
+   "qty": 16,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "060118",
+   "shape": "0601",
+   "name": "зʼєднувач пінів 2",
+   "color": "червоний",
+   "qty": 12,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "090001",
+   "shape": "0900",
+   "name": "пластина 1×1",
+   "color": "білий",
+   "qty": 3,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "090118",
+   "shape": "0901",
+   "name": "пластина 1×2",
+   "color": "червоний",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "090101",
+   "shape": "0901",
+   "name": "пластина 1×2",
+   "color": "білий",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "090201",
+   "shape": "0902",
+   "name": "пластина 1×3",
+   "color": "білий",
+   "qty": 7,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "090301",
+   "shape": "0903",
+   "name": "пластина 1×4",
+   "color": "білий",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "090401",
+   "shape": "0904",
+   "name": "пластина 1×6",
+   "color": "білий",
+   "qty": 10,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "090501",
+   "shape": "0905",
+   "name": "пластина 2×4",
+   "color": "білий",
+   "qty": 4,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "030201",
+   "shape": "0302",
+   "name": "цеглина 1×4, 3 отвори",
+   "color": "білий",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "030309",
+   "shape": "0303",
+   "name": "цеглина 1×10, 9 отворів",
+   "color": "сірий",
+   "qty": 1,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "BLOCK",
+   "shape": "BLOCK",
+   "name": "блок керування",
+   "color": "білий",
+   "qty": 1,
+   "modelled": true,
+   "need": "глибина отворів (взято 8 мм)"
+  },
+  {
+   "number": "MOTOR",
+   "shape": "MOTOR",
+   "name": "мотор",
+   "color": "білий",
+   "qty": 2,
+   "modelled": true,
+   "need": "товщина від диска до диска (взято 23 мм), глибина задніх отворів (взято 8 мм)"
+  },
+  {
+   "number": "051109",
+   "shape": "0511",
+   "name": "диск колеса",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": true,
+   "need": "глибина маточини (з фото, ±2 мм)"
+  },
+  {
+   "number": "051202",
+   "shape": "0512",
+   "name": "шина 68.8×36",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": true,
+   "need": ""
+  },
+  {
+   "number": "051001",
+   "shape": "0510",
+   "name": "мале колесо",
+   "color": "білий",
+   "qty": 2,
+   "modelled": false,
+   "need": "діаметр, ширина"
+  },
+  {
+   "number": "070009",
+   "shape": "0700",
+   "name": "велика шестерня",
+   "color": "сірий",
+   "qty": 4,
+   "modelled": false,
+   "need": "зуби, діаметр, товщина"
+  },
+  {
+   "number": "070109",
+   "shape": "0701",
+   "name": "конічна шестерня, сіра",
+   "color": "сірий",
+   "qty": 6,
+   "modelled": false,
+   "need": "зуби, діаметр, товщина"
+  },
+  {
+   "number": "070202",
+   "shape": "0702",
+   "name": "конічна шестерня, чорна",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": false,
+   "need": "зуби, діаметр, товщина"
+  },
+  {
+   "number": "120002",
+   "shape": "1200",
+   "name": "ланка ланцюга",
+   "color": "чорний",
+   "qty": 30,
+   "modelled": false,
+   "need": "крок між ланками, ширина"
+  },
+  {
+   "number": "061201",
+   "shape": "0612",
+   "name": "перехресник 2",
+   "color": "білий",
+   "qty": 16,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "061309",
+   "shape": "0613",
+   "name": "перехресник 3, вісь + 2 піни",
+   "color": "сірий",
+   "qty": 1,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "061302",
+   "shape": "0613",
+   "name": "перехресник 3, вісь + 2 піни",
+   "color": "чорний",
+   "qty": 6,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "061402",
+   "shape": "0614",
+   "name": "перехресник 3, 2 осі + пін",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "060802",
+   "shape": "0608",
+   "name": "зʼєднувач з піном",
+   "color": "чорний",
+   "qty": 23,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "061502",
+   "shape": "0615",
+   "name": "кутовий зʼєднувач, тип 1",
+   "color": "чорний",
+   "qty": 6,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "061602",
+   "shape": "0616",
+   "name": "кутовий зʼєднувач, тип 2",
+   "color": "чорний",
+   "qty": 8,
+   "modelled": false,
+   "need": "фото збоку, щоб зняти кут"
+  },
+  {
+   "number": "060409",
+   "shape": "0604",
+   "name": "пін 3 з отвором",
+   "color": "сірий",
+   "qty": 9,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "060502",
+   "shape": "0605",
+   "name": "трійник з віссю",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "060202",
+   "shape": "0602",
+   "name": "вилка",
+   "color": "чорний",
+   "qty": 1,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "060302",
+   "shape": "0603",
+   "name": "балка з 2 пінами й вушками",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "060709",
+   "shape": "0607",
+   "name": "балка з 4 пінами",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "061702",
+   "shape": "0617",
+   "name": "П-подібна балка",
+   "color": "чорний",
+   "qty": 2,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "061109",
+   "shape": "0611",
+   "name": "карданний шарнір",
+   "color": "сірий",
+   "qty": 4,
+   "modelled": false,
+   "need": "загальна довжина"
+  },
+  {
+   "number": "011009",
+   "shape": "0110",
+   "name": "пін зі штирем",
+   "color": "сірий",
+   "qty": 13,
+   "modelled": false,
+   "need": "довжина"
+  },
+  {
+   "number": "011118",
+   "shape": "0111",
+   "name": "короткий пін",
+   "color": "червоний",
+   "qty": 3,
+   "modelled": false,
+   "need": "довжина, де бортик"
+  },
+  {
+   "number": "011702",
+   "shape": "0117",
+   "name": "пін 3 з упором",
+   "color": "чорний",
+   "qty": 9,
+   "modelled": false,
+   "need": "довжина, де бортик"
+  },
+  {
+   "number": "050109",
+   "shape": "0501",
+   "name": "панель довга, ліва",
+   "color": "сірий",
+   "qty": 1,
+   "modelled": false,
+   "need": "ДхШхВ, фото"
+  },
+  {
+   "number": "050209",
+   "shape": "0502",
+   "name": "панель довга, права",
+   "color": "сірий",
+   "qty": 1,
+   "modelled": false,
+   "need": "ДхШхВ, фото"
+  },
+  {
+   "number": "050301",
+   "shape": "0503",
+   "name": "панель середня, права",
+   "color": "білий",
+   "qty": 5,
+   "modelled": false,
+   "need": "ДхШхВ, фото"
+  },
+  {
+   "number": "050401",
+   "shape": "0504",
+   "name": "панель середня, ліва",
+   "color": "білий",
+   "qty": 5,
+   "modelled": false,
+   "need": "ДхШхВ, фото"
+  },
+  {
+   "number": "050501",
+   "shape": "0505",
+   "name": "панель мала, права",
+   "color": "білий",
+   "qty": 18,
+   "modelled": false,
+   "need": "ДхШхВ, фото"
+  },
+  {
+   "number": "050601",
+   "shape": "0506",
+   "name": "панель мала, ліва",
+   "color": "білий",
+   "qty": 18,
+   "modelled": false,
+   "need": "ДхШхВ, фото"
+  },
+  {
+   "number": "050709",
+   "shape": "0507",
+   "name": "піддон з отворами",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": false,
+   "need": "ДхШхВ, фото"
+  },
+  {
+   "number": "050801",
+   "shape": "0508",
+   "name": "вигнута панель",
+   "color": "білий",
+   "qty": 4,
+   "modelled": false,
+   "need": "ДхШхВ; номер і кількість засвічені, 4 вийшло з суми 978"
+  },
+  {
+   "number": "050900",
+   "shape": "0509",
+   "name": "прозорий ковпак",
+   "color": "прозорий",
+   "qty": 1,
+   "modelled": false,
+   "need": "ДхШхВ"
+  },
+  {
+   "number": "051309",
+   "shape": "0513",
+   "name": "корпус турбіни",
+   "color": "сірий",
+   "qty": 4,
+   "modelled": false,
+   "need": "ДхШхВ"
+  },
+  {
+   "number": "051409",
+   "shape": "0514",
+   "name": "півкуля",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": false,
+   "need": "діаметр"
+  },
+  {
+   "number": "051500",
+   "shape": "0515",
+   "name": "круглий диск з шипами",
+   "color": "прозорий",
+   "qty": 2,
+   "modelled": false,
+   "need": "діаметр"
+  },
+  {
+   "number": "051609",
+   "shape": "0516",
+   "name": "кришка зі штирем",
+   "color": "сірий",
+   "qty": 4,
+   "modelled": false,
+   "need": "ДхШхВ"
+  },
+  {
+   "number": "080009",
+   "shape": "0800",
+   "name": "гофра коротка",
+   "color": "сірий",
+   "qty": 4,
+   "modelled": false,
+   "need": "довжина, діаметр"
+  },
+  {
+   "number": "080109",
+   "shape": "0801",
+   "name": "гофра довга",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": false,
+   "need": "довжина, діаметр"
+  },
+  {
+   "number": "040001",
+   "shape": "0400",
+   "name": "квадратик 1×1",
+   "color": "білий",
+   "qty": 6,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "040018",
+   "shape": "0400",
+   "name": "квадратик 1×1",
+   "color": "червоний",
+   "qty": 3,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "090618",
+   "shape": "0906",
+   "name": "пластина з петлями",
+   "color": "червоний",
+   "qty": 1,
+   "modelled": false,
+   "need": "фото з 2 боків"
+  },
+  {
+   "number": "090701",
+   "shape": "0907",
+   "name": "пластина 2×2 з отвором",
+   "color": "білий",
+   "qty": 2,
+   "modelled": false,
+   "need": "фото знизу"
+  },
+  {
+   "number": "100009",
+   "shape": "1000",
+   "name": "дуга довга",
+   "color": "сірий",
+   "qty": 2,
+   "modelled": false,
+   "need": "ДхШхВ; номер білої засвічений"
+  },
+  {
+   "number": "100001",
+   "shape": "1000",
+   "name": "дуга довга",
+   "color": "білий",
+   "qty": 6,
+   "modelled": false,
+   "need": "ДхШхВ; номер білої засвічений"
+  },
+  {
+   "number": "100118",
+   "shape": "1001",
+   "name": "дуга середня",
+   "color": "червоний",
+   "qty": 2,
+   "modelled": false,
+   "need": "ДхШхВ"
+  },
+  {
+   "number": "100101",
+   "shape": "1001",
+   "name": "дуга середня",
+   "color": "білий",
+   "qty": 5,
+   "modelled": false,
+   "need": "ДхШхВ"
+  },
+  {
+   "number": "100218",
+   "shape": "1002",
+   "name": "дуга коротка",
+   "color": "червоний",
+   "qty": 10,
+   "modelled": false,
+   "need": "ДхШхВ"
+  },
+  {
+   "number": "100318",
+   "shape": "1003",
+   "name": "скіс з решіткою",
+   "color": "червоний",
+   "qty": 8,
+   "modelled": false,
+   "need": "ДхШхВ"
+  },
+  {
+   "number": "100301",
+   "shape": "1003",
+   "name": "скіс з решіткою",
+   "color": "білий",
+   "qty": 2,
+   "modelled": false,
+   "need": "ДхШхВ"
+  }
+ ]
+}
