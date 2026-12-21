@@ -1,0 +1,9 @@
+{
+  "name": "dzyga-guide",
+  "private": true,
+  "description": "Збирає guide.html: покрокова 3D-інструкція тіла Дзиґи",
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "three": "0.182.0"
+  }
+}

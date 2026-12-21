@@ -11,6 +11,7 @@ Claude не дивиться кожен кадр. Вона ставить мет
   state                 сводка: що бачу, де, яка мета
   goal follow cat       повернутися до цілі й під'їхати, доки вона не стане великою в кадрі
   goal look cat         тільки повертатися до цілі, не їхати
+  goal find cat         крутитися, доки не побачить, під'їхати і стати
   goal roar cat         під'їхати і загарчати (0x19), потім стоп
   goal stop             нічого не робити
   quit                  стоп і вихід
@@ -29,12 +30,21 @@ from ultralytics import YOLO
 BOT = ("127.0.0.1", 8765)
 CTRL = ("127.0.0.1", 8766)
 
-# Калібровка з квестів: X > 128 вперед, Y > 128 ліворуч (Y=200 ≈ 90° за 1 с), праве кермо ліниве.
-FWD = 146
-TURN_L, TURN_R = 175, 70
+# Тіло v3, блок розвернутий на 180°: X < 128 вперед (до камери), Y > 128 ліворуч, Y < 128 праворуч.
+FWD = 100
+TURN_L, TURN_R = 180, 70
+STEER = 110            # кермо = зсув цілі від центру (−0.5..0.5) × STEER, їде й кермує разом
+STEER_MAX = 50
+SPIN = 0.28            # ціль далі від центру = спершу крутитися на місці, не їхати
 CENTER_TOL = 0.12      # ціль у межах ±12 % ширини від центру = прямо
-NEAR = 0.45            # висота рамки > 45 % кадру = приїхали
-LOST_S = 1.5           # стільки секунд без цілі = стоп
+NEAR = 0.62            # висота рамки > 62 % кадру = приїхали
+LOST_S = 0.5           # стільки секунд без цілі або без свіжого кадру = стоп
+GOAL_S = 45            # довше за раз не їде: мета сама скидається
+NEAR_BY = {"cat": 0.38}  # кіт низький: зупинитися раніше
+# YOLO плутає сірого кота з собакою і плюшевим ведмедиком; смугаста ковдра дає «cat» до 0.44, тому поріг вищий
+ALIAS = {"cat": {"cat": 0.5, "dog": 0.6, "teddy bear": 0.6}}
+SEEK_S = 70            # find: стільки секунд на все полювання
+PULSE = 0.3            # с, одна команда; кермо перераховується після кожної
 
 
 def bot(cmd, dry):
@@ -58,6 +68,7 @@ class Eyes:
         self.t_frame = 0.0
         self.fps = 0.0
         self.goal = ("stop", None)
+        self.t_goal = 0.0
         self.last_seen = {}
         self.note = ""
         self.running = True
@@ -106,19 +117,37 @@ class Eyes:
     # ---- рефлекси ----
     def target(self, cls):
         with self.lock:
-            c = [d for d in self.dets if d[0] == cls]
+            a = ALIAS.get(cls, {cls: 0})
+            c = [d for d in self.dets if d[1] >= a.get(d[0], 2)]
         return max(c, key=lambda d: d[1]) if c else None
 
     def act(self):
         roared = False
+        t_hit, side = 0.0, 1           # коли й з якого боку востаннє бачила ціль
         while self.running:
             mode, cls = self.goal
             if mode == "stop" or cls is None:
                 roared = False
                 time.sleep(0.1)
                 continue
+            if time.time() - self.t_goal > (SEEK_S if mode == "find" else GOAL_S):
+                self.goal, self.note = ("stop", None), "час мети вийшов"
+                bot("stop", self.a.dry)
+                continue
+            if time.time() - self.t_frame > LOST_S:
+                self.note = "кадр застиг, стою"
+                time.sleep(0.1)
+                continue
             t = self.target(cls)
             if t is None:
+                if mode == "find":
+                    if time.time() - t_hit > 0.8:      # спершу дати йому повернутися в кадр
+                        self.note = f"шукаю {cls}, кручусь"
+                        bot(f"drive 128 {TURN_L if side < 0 else TURN_R} 0.3", self.a.dry)
+                        time.sleep(0.6)                # постояти, щоб кадр не мазався
+                    else:
+                        time.sleep(0.05)
+                    continue
                 seen = self.last_seen.get(cls)
                 lost = time.time() - seen if seen else float("inf")
                 self.note = f"{cls} не бачу {lost:.1f} с" if seen else f"{cls} ще не бачила"
@@ -128,16 +157,20 @@ class Eyes:
                 continue
             _, conf, cx, cy, h = t
             off = cx - 0.5
-            if abs(off) > CENTER_TOL:
-                y = TURN_L if off < 0 else TURN_R
-                self.note = f"{cls} {'ліворуч' if off < 0 else 'праворуч'}, кермую"
-                bot(f"drive 128 {y} 0.2", self.a.dry)
-                time.sleep(0.15)          # кермо з інерцією: короткий імпульс і пауза
-            elif mode in ("follow", "roar") and h < NEAR:
-                self.note = f"{cls} прямо, їду (висота {h:.0%})"
-                bot(f"drive {FWD} 128 0.3", self.a.dry)
+            t_hit, side = time.time(), (off or 1)
+            y = round(128 - max(-STEER_MAX, min(STEER_MAX, off * STEER)))
+            near = mode == "look" or h >= NEAR_BY.get(cls, NEAR)
+            if abs(off) > SPIN or (near and abs(off) > CENTER_TOL):
+                self.note = f"{cls} {'ліворуч' if off < 0 else 'праворуч'}, кручусь"
+                bot(f"drive 128 {y} {PULSE}", self.a.dry)
+            elif not near:
+                self.note = f"{cls} їду, кермо {y} (висота {h:.0%})"
+                bot(f"drive {FWD} {y} {PULSE}", self.a.dry)
             else:
                 self.note = f"{cls} прямо, поруч (висота {h:.0%})"
+                if mode == "find":
+                    self.goal, self.note = ("stop", None), f"знайшла {cls}! (висота {h:.0%})"
+                    bot("stop", self.a.dry)
                 if mode == "roar" and not roared:
                     bot("sound 0x19 1.5", self.a.dry)
                     roared = True
@@ -171,8 +204,8 @@ class Eyes:
                 w = line.split()
                 if line == "state":
                     msg = self.summary()
-                elif len(w) == 3 and w[0] == "goal" and w[1] in ("follow", "look", "roar"):
-                    self.goal, msg = (w[1], w[2]), f"ok {w[1]} {w[2]}"
+                elif len(w) == 3 and w[0] == "goal" and w[1] in ("follow", "look", "roar", "find"):
+                    self.t_goal, self.goal, msg = time.time(), (w[1], w[2]), f"ok {w[1]} {w[2]}"
                 elif line == "goal stop":
                     self.goal, msg = ("stop", None), "ok stop"
                     bot("stop", self.a.dry)
@@ -180,7 +213,7 @@ class Eyes:
                     self.goal, self.running, msg = ("stop", None), False, "ok bye"
                     bot("stop", self.a.dry)
                 else:
-                    msg = "err: state | goal follow|look|roar КЛАС | goal stop | quit"
+                    msg = "err: state | goal follow|look|roar|find КЛАС | goal stop | quit"
                 c.sendall((msg + "\n").encode())
         srv.close()
 

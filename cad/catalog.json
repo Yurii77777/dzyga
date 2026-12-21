@@ -16549,7 +16549,7 @@
 "command": "solid.extrude",
 "params": {
 "sketch": "S387",
-"distance": 39.0,
+"distance": 42.0,
 "operation": "join",
 "name": "E388",
 "targets": [
@@ -16928,7 +16928,7 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-5.35
+13.35
 ],
 "x_dir": [
 1,
@@ -16981,7 +16981,7 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-5.35
+13.35
 ],
 "x_dir": [
 1,
@@ -17033,7 +17033,7 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-21.35
+4.35
 ],
 "x_dir": [
 1,
@@ -17050,17 +17050,23 @@
 }
 },
 {
-"command": "sketch.slot.center_to_center",
+"command": "sketch.circle.center",
 "params": {
-"p0": [
+"center": [
 16.0,
 24.0
 ],
-"p1": [
+"radius": 2.45
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
 32.0,
 24.0
 ],
-"width": 7.4
+"radius": 2.45
 }
 },
 {
@@ -17071,8 +17077,8 @@
 "command": "solid.extrude",
 "params": {
 "sketch": "S405",
-"distance": 7.8,
-"operation": "join",
+"distance": 25.8,
+"operation": "cut",
 "name": "E406",
 "targets": [
 "MOTOR мотор, корпус"
@@ -17086,7 +17092,7 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-21.35
+4.35
 ],
 "x_dir": [
 1,
@@ -17100,117 +17106,6 @@
 ]
 },
 "name": "S407"
-}
-},
-{
-"command": "sketch.rectangle.two_point",
-"params": {
-"p0": [
-12.3,
-18.0
-],
-"p1": [
-35.7,
-24.0
-]
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "S407",
-"distance": 7.8,
-"operation": "join",
-"name": "E408",
-"targets": [
-"MOTOR мотор, корпус"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": {
-"origin": [
-7.800000000000001,
-397.39997427556426,
-4.35
-],
-"x_dir": [
-1,
-0,
-0
-],
-"y_dir": [
-0,
-1,
-0
-]
-},
-"name": "S409"
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
-16.0,
-24.0
-],
-"radius": 2.45
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
-32.0,
-24.0
-],
-"radius": 2.45
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "S409",
-"distance": 25.8,
-"operation": "cut",
-"name": "E410",
-"targets": [
-"MOTOR мотор, корпус"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": {
-"origin": [
-7.800000000000001,
-397.39997427556426,
-4.35
-],
-"x_dir": [
-1,
-0,
-0
-],
-"y_dir": [
-0,
-1,
-0
-]
-},
-"name": "S411"
 }
 },
 {
@@ -17276,10 +17171,10 @@
 {
 "command": "solid.extrude",
 "params": {
-"sketch": "S411",
+"sketch": "S407",
 "distance": 25.8,
 "operation": "cut",
-"name": "E412",
+"name": "E408",
 "targets": [
 "MOTOR мотор, корпус"
 ]
@@ -17290,7 +17185,7 @@
 "params": {
 "plane": {
 "origin": [
-104.8,
+107.8,
 405.39997427556426,
 17.25
 ],
@@ -17305,7 +17200,7 @@
 0
 ]
 },
-"name": "S413"
+"name": "S409"
 }
 },
 {
@@ -17345,8 +17240,104 @@
 {
 "command": "solid.extrude",
 "params": {
-"sketch": "S413",
+"sketch": "S409",
 "distance": 8.0,
+"operation": "cut",
+"name": "E410",
+"targets": [
+"MOTOR мотор, корпус"
+]
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": {
+"origin": [
+7.800000000000001,
+397.39997427556426,
+5.75
+],
+"x_dir": [
+1,
+0,
+0
+],
+"y_dir": [
+0,
+1,
+0
+]
+},
+"name": "S411"
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
+0,
+0
+],
+"radius": 4.0
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "S411",
+"distance": 23.0,
+"operation": "new",
+"name": "E412",
+"body_name": "MOTOR мотор, диск"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": {
+"origin": [
+7.800000000000001,
+397.39997427556426,
+11.0
+],
+"x_dir": [
+1,
+0,
+0
+],
+"y_dir": [
+0,
+1,
+0
+]
+},
+"name": "S413"
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
+0,
+0
+],
+"radius": 4.2
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "S413",
+"distance": 12.5,
 "operation": "cut",
 "name": "E414",
 "targets": [
@@ -17384,7 +17375,7 @@
 0,
 0
 ],
-"radius": 4.0
+"radius": 11.8
 }
 },
 {
@@ -17395,10 +17386,12 @@
 "command": "solid.extrude",
 "params": {
 "sketch": "S415",
-"distance": 23.0,
-"operation": "new",
+"distance": 6.25,
+"operation": "join",
 "name": "E416",
-"body_name": "MOTOR мотор, диск"
+"targets": [
+"MOTOR мотор, диск"
+]
 }
 },
 {
@@ -17408,7 +17401,7 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-11.0
+5.75
 ],
 "x_dir": [
 1,
@@ -17428,10 +17421,40 @@
 "command": "sketch.circle.center",
 "params": {
 "center": [
-0,
+8.0,
 0
 ],
-"radius": 4.2
+"radius": 2.45
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
+-8.0,
+0
+],
+"radius": 2.45
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
+0,
+8.0
+],
+"radius": 2.45
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
+0,
+-8.0
+],
+"radius": 2.45
 }
 },
 {
@@ -17442,11 +17465,11 @@
 "command": "solid.extrude",
 "params": {
 "sketch": "S417",
-"distance": 12.5,
+"distance": 6.25,
 "operation": "cut",
 "name": "E418",
 "targets": [
-"MOTOR мотор, корпус"
+"MOTOR мотор, диск"
 ]
 }
 },
@@ -17457,7 +17480,7 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-5.75
+22.5
 ],
 "x_dir": [
 1,
@@ -17506,7 +17529,7 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-5.75
+22.5
 ],
 "x_dir": [
 1,
@@ -17585,134 +17608,6 @@
 "origin": [
 7.800000000000001,
 397.39997427556426,
-22.5
-],
-"x_dir": [
-1,
-0,
-0
-],
-"y_dir": [
-0,
-1,
-0
-]
-},
-"name": "S423"
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
-0,
-0
-],
-"radius": 11.8
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "S423",
-"distance": 6.25,
-"operation": "join",
-"name": "E424",
-"targets": [
-"MOTOR мотор, диск"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": {
-"origin": [
-7.800000000000001,
-397.39997427556426,
-22.5
-],
-"x_dir": [
-1,
-0,
-0
-],
-"y_dir": [
-0,
-1,
-0
-]
-},
-"name": "S425"
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
-8.0,
-0
-],
-"radius": 2.45
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
--8.0,
-0
-],
-"radius": 2.45
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
-0,
-8.0
-],
-"radius": 2.45
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
-0,
--8.0
-],
-"radius": 2.45
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "S425",
-"distance": 6.25,
-"operation": "cut",
-"name": "E426",
-"targets": [
-"MOTOR мотор, диск"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": {
-"origin": [
-7.800000000000001,
-397.39997427556426,
 4.75
 ],
 "x_dir": [
@@ -17726,7 +17621,7 @@
 0
 ]
 },
-"name": "S427"
+"name": "S423"
 }
 },
 {
@@ -17792,10 +17687,10 @@
 {
 "command": "solid.extrude",
 "params": {
-"sketch": "S427",
+"sketch": "S423",
 "distance": 25.0,
 "operation": "cut",
-"name": "E428",
+"name": "E424",
 "targets": [
 "MOTOR мотор, диск"
 ]
@@ -17839,7 +17734,7 @@
 0
 ]
 },
-"name": "S429"
+"name": "S425"
 }
 },
 {
@@ -17869,11 +17764,117 @@
 {
 "command": "solid.extrude",
 "params": {
-"sketch": "S429",
+"sketch": "S425",
 "distance": 34.0,
 "operation": "new",
-"name": "E430",
+"name": "E426",
 "body_name": "051109 диск колеса"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": {
+"origin": [
+30.4,
+469.79997427556424,
+12.0
+],
+"x_dir": [
+1,
+0,
+0
+],
+"y_dir": [
+0,
+1,
+0
+]
+},
+"name": "S427"
+}
+},
+{
+"command": "sketch.slot.center_to_center",
+"params": {
+"p0": [
+-24.5,
+-0.0
+],
+"p1": [
+24.5,
+0.0
+],
+"width": 2.0
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "S427",
+"distance": 16.0,
+"operation": "join",
+"name": "E428",
+"targets": [
+"051109 диск колеса"
+]
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": {
+"origin": [
+30.4,
+469.79997427556424,
+12.0
+],
+"x_dir": [
+1,
+0,
+0
+],
+"y_dir": [
+0,
+1,
+0
+]
+},
+"name": "S429"
+}
+},
+{
+"command": "sketch.slot.center_to_center",
+"params": {
+"p0": [
+-12.250000000000004,
+-21.217622392718745
+],
+"p1": [
+12.250000000000004,
+21.217622392718745
+],
+"width": 2.0
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "S429",
+"distance": 16.0,
+"operation": "join",
+"name": "E430",
+"targets": [
+"051109 диск колеса"
+]
 }
 },
 {
@@ -17903,12 +17904,12 @@
 "command": "sketch.slot.center_to_center",
 "params": {
 "p0": [
--24.5,
--0.0
+12.249999999999996,
+-21.21762239271875
 ],
 "p1": [
-24.5,
-0.0
+-12.249999999999996,
+21.21762239271875
 ],
 "width": 2.0
 }
@@ -17953,17 +17954,13 @@
 }
 },
 {
-"command": "sketch.slot.center_to_center",
+"command": "sketch.circle.center",
 "params": {
-"p0": [
--12.250000000000004,
--21.217622392718745
+"center": [
+0,
+0
 ],
-"p1": [
-12.250000000000004,
-21.217622392718745
-],
-"width": 2.0
+"radius": 11.7
 }
 },
 {
@@ -17989,108 +17986,6 @@
 "origin": [
 30.4,
 469.79997427556424,
-12.0
-],
-"x_dir": [
-1,
-0,
-0
-],
-"y_dir": [
-0,
-1,
-0
-]
-},
-"name": "S435"
-}
-},
-{
-"command": "sketch.slot.center_to_center",
-"params": {
-"p0": [
-12.249999999999996,
--21.21762239271875
-],
-"p1": [
--12.249999999999996,
-21.21762239271875
-],
-"width": 2.0
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "S435",
-"distance": 16.0,
-"operation": "join",
-"name": "E436",
-"targets": [
-"051109 диск колеса"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": {
-"origin": [
-30.4,
-469.79997427556424,
-12.0
-],
-"x_dir": [
-1,
-0,
-0
-],
-"y_dir": [
-0,
-1,
-0
-]
-},
-"name": "S437"
-}
-},
-{
-"command": "sketch.circle.center",
-"params": {
-"center": [
-0,
-0
-],
-"radius": 11.7
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "S437",
-"distance": 16.0,
-"operation": "join",
-"name": "E438",
-"targets": [
-"051109 диск колеса"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": {
-"origin": [
-30.4,
-469.79997427556424,
 11.0
 ],
 "x_dir": [
@@ -18104,7 +17999,7 @@
 0
 ]
 },
-"name": "S439"
+"name": "S435"
 }
 },
 {
@@ -18174,10 +18069,10 @@
 {
 "command": "solid.extrude",
 "params": {
-"sketch": "S439",
+"sketch": "S435",
 "distance": 18.0,
 "operation": "cut",
-"name": "E440",
+"name": "E436",
 "targets": [
 "051109 диск колеса"
 ]
@@ -18203,7 +18098,7 @@
 0
 ]
 },
-"name": "S441"
+"name": "S437"
 }
 },
 {
@@ -18269,10 +18164,10 @@
 {
 "command": "solid.extrude",
 "params": {
-"sketch": "S441",
+"sketch": "S437",
 "distance": 18.0,
 "operation": "cut",
-"name": "E442",
+"name": "E438",
 "targets": [
 "051109 диск колеса"
 ]
@@ -18307,7 +18202,7 @@
 0
 ]
 },
-"name": "S443"
+"name": "S439"
 }
 },
 {
@@ -18337,10 +18232,10 @@
 {
 "command": "solid.extrude",
 "params": {
-"sketch": "S443",
+"sketch": "S439",
 "distance": 36.0,
 "operation": "new",
-"name": "E444",
+"name": "E440",
 "body_name": "051202 шина 68.8×36"
 }
 },
