@@ -44,9 +44,10 @@ def build(phone=True, start_z=0.0, pin_n=PIN_N, scene='', shell=(0, 0)):
     B = lambda *v: (np.array(v[:3], float), np.array(v[3:], float))
     for s, side in ((1, 'лівий'), (-1, 'правий')):
         c = s*32.0; yy = lambda a, b: sorted((c+a, c+b))
-        m = [B(-27.7, yy(-17.25, 17.25)[0], 58, 3, yy(-17.25, 17.25)[1], 96), B(-20, yy(-7.6, 7.6)[0], 14, 4, yy(-7.6, 7.6)[1], 58)]
+        m = [B(-27.7, yy(-17.25, 17.25)[0], 58, 3, yy(-17.25, 17.25)[1], 100), B(-20, yy(-7.6, 7.6)[0], 14, 4, yy(-7.6, 7.6)[1], 58)]
         for a, b in ((-11.9, -4.1), (4.1, 11.9)):
-            lo, hi = yy(a, b); m += [B(4.3, lo, 44.3, 11.7, hi, 67.7), B(-27.7, lo, 12.3, -20.3, hi, 35.7)]
+            lo, hi = yy(a, b); m.append(B(4.3, lo, 44.3, 11.7, hi, 67.7))
+        lo, hi = yy(-3.9, 3.9); m.append(B(-27.7, lo, 12.3, -20.3, hi, 35.7))       # заднє вушко одне, посередині
         add(f'Мотор {side}', f'Мотор {side}, корпус', m)
         for n in idx:
             if n.startswith(f'Вузол колеса {side}') or n in (f'Диск {side}', f'Шина {side}', f'Мотор {side}, диск'): add(f'Колесо {side}', n)

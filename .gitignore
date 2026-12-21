@@ -13,3 +13,4 @@ sim/meshes/
 sim/*.glb
 *.bak
 .~*.lock
+node_modules/
